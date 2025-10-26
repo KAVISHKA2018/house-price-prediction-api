@@ -27,8 +27,8 @@ The dataset contains real housing data with prices in Indian Rupees (₹).
 ### Model Performance
 Based on the training notebook:
 - **R² Score**: ~0.67-0.70 (explains 67-70% of price variance)
-- **RMSE**: ~₹900,000-1,100,000
-- **MAE**: ~₹700,000-900,000
+- **RMSE**: ~900,000-1,100,000
+- **MAE**: ~700,000-900,000
 
 The model generalizes well with minimal overfitting (train/test R² difference < 0.05).
 
@@ -263,7 +263,6 @@ All errors include descriptive messages to help debug issues.
 ## Project Structure
 
 ```
-.
 ├── Housing.csv                          # Original dataset (545 samples)
 ├── housing_price_model_training.ipynb   # Model training notebook
 ├── main.py                              # FastAPI application
@@ -298,33 +297,6 @@ All errors include descriptive messages to help debug issues.
 6. **Static Model**: No online learning or automatic retraining
 7. **Market Specific**: May not generalize to different housing markets
 
-## Future Improvements
-
-### Model Enhancements
-- [ ] Add more features (location, amenities, furnishing status)
-- [ ] Try ensemble models (Random Forest, Gradient Boosting)
-- [ ] Implement feature engineering (area per bedroom, etc.)
-- [ ] Add categorical feature encoding
-- [ ] Experiment with polynomial features
-- [ ] Implement cross-validation
-
-### API Enhancements
-- [ ] Add confidence intervals for predictions
-- [ ] Implement model versioning
-- [ ] Add prediction history logging
-- [ ] Include data drift detection
-- [ ] Add rate limiting
-- [ ] Implement authentication and authorization
-- [ ] Add caching for common requests
-- [ ] Create async endpoints for better performance
-
-### Deployment
-- [ ] Docker containerization
-- [ ] Deploy to cloud (AWS, GCP, Azure)
-- [ ] Set up CI/CD pipeline
-- [ ] Add monitoring and alerting
-- [ ] Implement A/B testing for model updates
-
 ## Model Performance Details
 
 The Linear Regression model was trained with:
@@ -332,15 +304,6 @@ The Linear Regression model was trained with:
 - **Feature Scaling**: StandardScaler (zero mean, unit variance)
 - **Cross-Validation**: 5-fold CV performed
 - **Regularization**: None (standard Linear Regression)
-
-**Feature Importance** (based on scaled coefficients):
-The model coefficients show the contribution of each feature (after scaling):
-- Area: Largest positive coefficient
-- Bathrooms: Strong positive coefficient  
-- Bedrooms: Moderate positive coefficient
-- Stories: Positive coefficient
-
-Check `/model-info` endpoint for actual coefficient values.
 
 ## Testing
 
@@ -365,14 +328,6 @@ Check `/model-info` endpoint for actual coefficient values.
 # Test Case 4: Invalid input (should fail)
 {"area": 500, "bedrooms": 2, "bathrooms": 1, "stories": 1}
 ```
-
-## Bonus Features Implemented
-
-✅ **Batch Prediction**: `/predict-batch` endpoint for multiple predictions  
-✅ **Logging**: Server logs all predictions and errors  
-✅ **Model Coefficients**: `/model-info` shows interpretable coefficients  
-✅ **Input Validation**: Custom validators for realistic house features  
-✅ **Example Endpoint**: `/examples` provides ready-to-use test cases
 
 ## Running the Application
 
@@ -400,21 +355,10 @@ curl -X POST http://localhost:8000/predict \
   -d '{"area": 5000, "bedrooms": 3, "bathrooms": 2, "stories": 2}'
 ```
 
-## License
-
-MIT License - Free to use for educational purposes.
-
 ## Author
 
 Created for ML Model Inference with FastAPI class assignment.
 
 ## GitHub Repository
 
-[Add your GitHub repository link here]
-
-## Acknowledgments
-
-- **Dataset**: Real Housing Dataset from Kaggle
-- **Framework**: FastAPI for high-performance API development
-- **ML Library**: scikit-learn for Linear Regression
-- **Model**: Linear Regression with StandardScaler preprocessing
+https://github.com/KAVISHKA2018/house-price-prediction-api.git
